@@ -1,0 +1,11 @@
+Flask==3.0.0
+torch==2.1.0
+torchvision==0.16.0
+librosa==0.10.1
+imageio-ffmpeg==0.6.0
+numpy==1.26.2
+soundfile==0.12.1
+reportlab==4.0.8
+Werkzeug==3.0.1
+gunicorn
+matplotlib==3.8.4
