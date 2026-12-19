@@ -205,11 +205,11 @@ def analyze():
         return jsonify({"error": "No meaningful audio detected"}), 400
 
     x = torch.from_numpy(np.stack(segments)).unsqueeze(1).float()
-    x = F.interpolate(x, size=(224,224), mode="bilinear", align_corners=False)
+    x = F.interpolate(x, size=(128,128), mode="bilinear", align_corners=False)
     x = x.repeat(1, 3, 1, 1).to(device)
 
-    with torch.no_grad():
-        probs = torch.softmax(model(x), dim=1).cpu().numpy()
+    with torch.inference_mode():
+        probs = torch.cat([model(batch) for batch in x.split(8)]).softmax(dim=1).cpu().numpy()
 
     timeline = [
         {"time": round(i * hop_sec, 2), "probs": p.tolist()}
